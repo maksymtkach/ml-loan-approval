@@ -6,50 +6,61 @@ Data & A.I. 5 - Artificial Intelligence: Machine Learning Lifecycle Project
 **Dataset:** `loan_data_group_38.csv` (45,213 loan applications, 14 columns)
 **Task:** Binary classification. Predict `loan_status` (1 = approved, 0 = rejected)
 
+## Start here
+Open `notebooks/templates/ML_Lifecycle_Project.ipynb`.
+It contains the full project: the Executive Summary (section 0) with links to the
+supporting evidence, followed by the complete analysis (sections 1 to 5).
+The notebook is submitted in executed state, so all results are visible without running it.
+
 ## Goal
 Build and evaluate a supervised ML model that supports loan approval decisions,
 with the focus on sound methodology, evidence-based choices and explainability
 rather than the highest possible score.
 
-## Project structure
+## Result
+The final model is a HistGradientBoosting classifier, selected by cross-validation.
+
+| | F1-score |
+|---|---|
+| Cross-validation (training set) | 0.8288 |
+| Test set | 0.8331 |
+| Best rule-based baseline (test set) | 0.5933 |
+
+## Submitted files
 ```
 ├── data/
-│   ├── raw/                          # original dataset (never modified)
-│   └── processed/                    # cleaned train/test split (git-ignored, created by 02)
-├── docs/
-│   └── Project Description.pdf       # assignment brief
-├── models/                           # saved final pipeline(s)
+│   └── raw/
+│       └── loan_data_group_38.csv        # original dataset (never modified)
 ├── notebooks/
-│   ├── 00_Problem_Evaluation.ipynb   # Stage 1: problem framing, baseline, metrics
-│   ├── 01_Data_Understanding.ipynb   # Stage 2: data dictionary, EDA, cleaning decisions
-│   ├── 02_Preprocessing.ipynb        # applies those decisions, writes data/processed/
-│   ├── 03_Models.ipynb               # Stage 3: comparison, tuning, selection
-│   ├── 04_Feature_Selection.ipynb    # Stage 4: SelectKBest and RFE
-│   ├── 05_Final_Evaluation&Conclusion.ipynb  # Stage 5: test set, error analysis, explainability
 │   └── templates/
-│       └── ML_Lifecycle_Project_Template.ipynb  # Executive Summary (start here)
+│       └── ML_Lifecycle_Project.ipynb    # main deliverable
 ├── pyproject.toml
-├── requirements.txt                  # pip alternative to uv (includes shap)
+├── requirements.txt                      # pip alternative to uv
 ├── uv.lock
 └── README.md
 ```
 
-## Assignment
-See [docs/Project Description.pdf](docs/Project%20Description.pdf).
+The Git repository also contains earlier working notebooks. They are not part of the
+submission and are not needed to run the final notebook.
 
 ## Setup
+With uv:
 ```bash
-uv sync                      # creates .venv and installs locked dependencies
-uv run jupyter lab           # or open the notebooks in PyCharm with the .venv interpreter
+uv sync
+uv run jupyter lab
 ```
+
 Without uv:
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 jupyter lab
 ```
-Place `loan_data_group_38.csv` in `data/raw/`, then run the notebooks **in order (00 → 05)**, each top to bottom, and finally the template.
-Keep the folder structure: the notebooks read data through relative paths such as `../data/raw/`.
 
-`data/processed/` is not committed. To recreate it, run `02_Preprocessing.ipynb`.
-`03`, `04` and `05` need those files to exist.
+## Reproduce the results
+Open the notebook and choose **Restart & Run All**. The hyperparameter tuning in
+section 3.3 takes the longest.
+
+Keep the folder structure: the notebook reads the data from
+`../../data/raw/loan_data_group_38.csv`, relative to its own location.
