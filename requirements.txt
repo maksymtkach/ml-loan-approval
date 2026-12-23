@@ -1,0 +1,13 @@
+# Exact versions used for the final run of notebooks/templates/ML_Lifecycle_Project.ipynb (Python 3.12.16)
+# Install: pip install -r requirements.txt
+
+# Imported by the notebook
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+shap==0.54.1
+
+# Needed to open and run the notebook
+notebook==7.7.0
+ipykernel==7.4.0

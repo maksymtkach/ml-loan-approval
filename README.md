@@ -2,7 +2,7 @@
 
 Data & A.I. 5 - Artificial Intelligence: Machine Learning Lifecycle Project
 
-**Team:** Maksym Tkach, Dawid Uwa
+**Team:** Maksym Tkach, David Uwa, Massa Kamara
 **Dataset:** `loan_data_group_38.csv` (45,213 loan applications, 14 columns)
 **Task:** Binary classification. Predict `loan_status` (1 = approved, 0 = rejected)
 
@@ -24,9 +24,12 @@ rather than the highest possible score.
 │   ├── 01_Data_Understanding.ipynb   # Stage 2: data dictionary, EDA, cleaning decisions
 │   ├── 02_Preprocessing.ipynb        # applies those decisions, writes data/processed/
 │   ├── 03_Models.ipynb               # Stage 3: comparison, tuning, selection
+│   ├── 04_Feature_Selection.ipynb    # Stage 4: SelectKBest and RFE
+│   ├── 05_Final_Evaluation&Conclusion.ipynb  # Stage 5: test set, error analysis, explainability
 │   └── templates/
-│       └── ML_Lifecycle_Project_Template.ipynb
+│       └── ML_Lifecycle_Project_Template.ipynb  # Executive Summary (start here)
 ├── pyproject.toml
+├── requirements.txt                  # pip alternative to uv (includes shap)
 ├── uv.lock
 └── README.md
 ```
@@ -39,7 +42,14 @@ See [docs/Project Description.pdf](docs/Project%20Description.pdf).
 uv sync                      # creates .venv and installs locked dependencies
 uv run jupyter lab           # or open the notebooks in PyCharm with the .venv interpreter
 ```
-Place `loan_data_group_38.csv` in `data/raw/`, then run the notebooks **in order (00, 01, 02, 03)**, each top to bottom.
+Without uv:
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+jupyter lab
+```
+Place `loan_data_group_38.csv` in `data/raw/`, then run the notebooks **in order (00 → 05)**, each top to bottom, and finally the template.
+Keep the folder structure: the notebooks read data through relative paths such as `../data/raw/`.
 
 `data/processed/` is not committed. To recreate it, run `02_Preprocessing.ipynb`.
-`03_Models.ipynb` needs those files to exist.
+`03`, `04` and `05` need those files to exist.
